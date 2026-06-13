@@ -1,0 +1,34 @@
+@if (users().length === 0) {
+  <p class="empty-state">No users found. Add one using the form below.</p>
+} @else {
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users(); track user.id) {
+          <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              <span class="badge badge--role badge--{{ user.role }}">{{ user.role }}</span>
+            </td>
+            <td>
+              <span class="badge badge--status badge--{{ user.status }}">{{ user.status }}</span>
+            </td>
+            <td>
+              <button class="btn btn--danger" (click)="onDelete(user.id)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

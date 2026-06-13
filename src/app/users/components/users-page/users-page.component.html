@@ -1,0 +1,5 @@
+<div class="page">
+  <h1 class="page-title">Users</h1>
+  <app-user-table [users]="users()" (deleteUser)="deleteUser($event)" />
+  <app-user-form (addUser)="addUser($event)" />
+</div>
