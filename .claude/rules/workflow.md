@@ -53,11 +53,10 @@
 
 ## Standard Feature Pipeline
 Use this pipeline when the task meets **ANY** of the following criteria:
-* Creates or modifies a Laravel Action class
-* Requires a database migration
-* Adds or changes a route, composer, or Form Request
-* Adds or changes a Vue component or Inertia page
-* Involves authorization logic (Policy, Gate, middleware)
+* Creates or modifies an Angular component, service, guard, interceptor, or pipe
+* Adds or changes a route or lazy-loaded feature
+* Adds or changes a Reactive Form or form validation
+* Involves routing/auth (guards, interceptors, resolvers)
 * Touches more than 2 files
 
 If none apply (e.g. fixing a typo, updating a config value) – skip the pipeline.
@@ -67,19 +66,20 @@ Follow this agent pipeline in order:
 ### Step 1: Analysis (BA Agent)
 * Analyze the task requirements
 * Break down into user stories with acceptance criteria
-* Identify affected domains and dependencies
+* Identify affected components, services, routes, and state
 * Output: clear requirements, scope definition, implementation roadmap
 
 ### Step 2: Implementation (Developer Agent)
-* Write backend + frontend code following the architecture
-* Use Actions pattern, Inertia.js, Vue 3 Composition API
-* Run Pint + PHPStan after code changes
+* Build standalone components, services, signal stores, Reactive Forms
+* Follow feature-folder structure from `.claude/rules/architecture.md`
+* Run Prettier + ESLint + `ng build` after code changes
 * Output: working code changes
 
 ### Step 3: Test Coverage (Tester Agent)
-* Write unit tests for Actions, Services, Observers
-* Write feature tests for HTTP endpoints
-* Run mutation testing to verify test quality
+* Write Vitest unit tests for services, components, pipes, guards
+* Use `HttpTestingController` for HTTP service tests
+* Use `fakeAsync`/`whenStable` for async flows; `fixture.detectChanges()` for component tests
+* Run `ng test --watch=false --coverage`
 * Output: test files, coverage report
 
 ### Step 4: Code Review (Reviewer Agent)
@@ -91,16 +91,17 @@ Follow this agent pipeline in order:
 * Output: review report with findings, severity ratings, and resolution status
 
 ### Step 5: Security Review (Security Scanner Agent)
-* Scan new code for OWASP Top 10 vulnerabilities
-* Check auth/authz (Policies, Form Requests)
-* Verify no credential leaks, no PII in logs
+* Scan new code for frontend OWASP issues: XSS (`[innerHTML]`, `bypassSecurityTrust*`), token storage, route-guard authz gaps
+* Verify no secrets in `environment.ts` or source files
+* Run `yarn npm audit` for dependency vulnerabilities
 * Output: security findings with severity ratings
 
-### Step 6: E2E Verification and Browser Tests (QA Agent)
-* Verify user flows work in browser via Playwright
-* Check responsive design, accessibility
-* Test integration points
-* Output: E2E test results, screenshots if needed
+### Step 6: Browser Verification (QA Agent)
+* Start `ng serve` and verify user flows work in the browser via Playwright MCP
+* Check responsive layout, keyboard accessibility
+* Screenshot key states for visual confirmation
+* Output: verification results, screenshots if needed
+* Note: If Playwright is not yet installed, perform manual smoke-check and document steps
 
 ### Step 7: Report & PR (DocsWriter Agent)
 * Write a summary report of all changes made
@@ -109,14 +110,9 @@ Follow this agent pipeline in order:
 * PR description rules: no AI mentions, no stats, no test checklists
 
 ## Architecture Tasks
-For tasks involving architectural decisions or domain modeling:
-* Insert **DDD Architect** between BA (Step 1) and Developer (Step 2)
-* DDD Architect designs domain model, decides logic placement (Action vs Service vs Observer)
-
-## CI/CD Tasks
-For tasks involving CI/CD, Docker, or deployment:
-* Use **DevOps Agent** instead of Developer for infrastructure changes
-* Use **CI/CD Engineer** for GitHub Actions workflow changes
+For tasks involving structural or architectural decisions:
+* Insert **Angular Architect** (`ddd-architect`) between BA (Step 1) and Developer (Step 2)
+* Architect decides: component vs service vs signal store, smart/presentational split, lazy-loading strategy
 
 ## Bug Fix Pipeline (Simplified)
 1. **Debugger Agent** — investigate root cause

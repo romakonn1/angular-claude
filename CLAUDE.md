@@ -18,14 +18,14 @@
 * ALWAYS follow the agent pipeline defined in `.claude/rules/workflow.md`
 * ALWAYS run independent pipeline steps in parallel (e.g., Security Scanner + QA + Tester can run simultaneously after Developer completes)
 * ALWAYS autonomously determine which agents from `.claude/agents/` should execute each part of the user's task — do NOT ask the user which agent to use
-* Available agents: `ba`, `developer`, `frontend`, `tester`, `qa`, `reviewer`, `debugger`, `security-scanner`, `dba`, `ddd-architect`, `filament`, `devops`, `ci-cd-engineer`, `integration-architect`, `laravel-refactoring-expert`, `queue-specialist`, `docs-writer`
+* Available agents: `ba`, `developer`, `tester`, `qa`, `reviewer`, `debugger`, `security-scanner`, `ddd-architect`, `docs-writer`
 * For every non-trivial task: analyze → select agents → dispatch in parallel where possible → collect results → verify
 
 # Rules (auto-loaded from `.claude/rules/`)
 
-* `code-style.md` — PHP 8.4 strict types, Eloquent conventions, code quality tools
-* `architecture.md` — Actions pattern, Inertia.js, domain organization, database patterns
-* `testing.md` — Pest 4, mutation testing, model testing policy, test structure
+* `code-style.md` — TypeScript strict, Angular 22 standalone/signals conventions, Prettier + ESLint
+* `architecture.md` — Feature-folder structure, standalone components, services & signal stores, routing
+* `testing.md` — Vitest + TestBed, HttpTestingController, fakeAsync, coverage policy
 * `git-operations.md` — Commit/push rules, PR description format
 * `workflow.md` — Agent pipeline: BA → Developer → Tester → Security → QA → DocsWriter
 
@@ -33,8 +33,26 @@
 
 ## System Requirements
 
-* PHP 8.4+ (Critical: The project requires PHP 8.4.0 or higher)
-* Node.js with Yarn 4.6.0
-* PostgreSQL 17
-* Redis 7.2+
-* Docker & Docker Compose (Recommended for development)
+* Node.js LTS (20+)
+* Yarn 1.22.19 (declared in `package.json` `packageManager` field)
+* Angular CLI 22 (`npm install -g @angular/cli@22` or via `npx ng`)
+
+## Key Commands
+
+```bash
+yarn install          # install dependencies
+ng serve              # dev server at http://localhost:4200
+ng build              # production build
+ng test               # run Vitest unit tests (interactive)
+ng test --watch=false # run tests once (CI)
+yarn prettier --write .   # format all files
+yarn lint             # ESLint (after angular-eslint is configured)
+```
+
+## ESLint Setup (not yet installed)
+
+```bash
+ng add @angular-eslint/schematics
+```
+
+Then add to `package.json` scripts: `"lint": "ng lint"`.
